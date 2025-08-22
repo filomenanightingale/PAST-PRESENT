@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAST & PRESENT - Filomena Nightingale</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier Prime', 'Courier New', monospace;
+            background: #0a0a0a;
+            color: #e8e8e8;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom: 1px solid #333;
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #0a0a0a;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        .explore-button {
+            background: transparent;
+            border: 2px solid #666;
+            padding: 1rem 2.5rem;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: inherit;
+        }
+
+        .explore-button:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .portfolio-item {
+            background: #111;
+            border: 1px solid #333;
+            transition: border-color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            border-color: #666;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 300px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: #666;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .portfolio-description {
+            padding: 2rem;
+            border-top: 1px solid #333;
+        }
+
+        .portfolio-item h3 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .portfolio-item p {
+            color: #bbb;
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        /* Radio Section */
+        .radio-section {
+            background: #050505;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .playlist-container {
+            background: #0f0f0f;
+            border: 1px solid #333;
+            padding: 3rem;
+        }
+
+        .playlist {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .playlist:last-child {
+            margin-bottom: 0;
+        }
+
+        .playlist h3 {
+            color: #fff;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .playlist-description {
+            color: #888;
+            margin-bottom: 2.5rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .track {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid #333;
+            transition: background-color 0.3s ease;
+        }
+
+        .track:hover {
+            background: #222;
+            margin: 0 -1rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .track:last-child {
+            border-bottom: none;
+        }
+
+        .track-info {
+            color: #ccc;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .track-artist {
+            color: #777;
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .play-button {
+            background: transparent;
+            border: 1px solid #666;
+            color: #ccc;
+            padding: 0.5rem 1.2rem;
+            cursor: pointer;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: inherit;
+        }
+
+        .play-button:hover {
+            background: #fff;
+            border-color: #fff;
+            color: #000;
+        }
+
+        .play-button.playing {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        /* Footer */
+        .footer {
+            background: #000;
+            border-top: 1px solid #333;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+            
+            .hero-content .subtitle {
+                font-size: 0.9rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section {
+                padding: 4rem 1rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .playlist-container {
+                padding: 2rem;
+            }
+
+            .playlist {
+                padding: 2rem;
+            }
+
+            .track {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+            }
+
+            .play-button {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">Past & Present</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#radio">Radio</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Past & Present</h1>
+            <p class="subtitle">by Filomena Nightingale</p>
+            <button class="explore-button" onclick="scrollToSection('portfolio')">Enter</button>
+        </div>
+    </section>
+
+    <section class="section" id="portfolio">
+        <h2>Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="photo-placeholder">Archive 001</div>
+                <div class="portfolio-description">
+                    <h3>Shadows & Documents</h3>
+                    <p>A collection exploring the intersection of personal history and collective memory through found documents and intimate portraits.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="photo-placeholder">Archive 002</div>
+                <div class="portfolio-description">
+                    <h3>Urban Fragments</h3>
+                    <p>Street photography capturing fleeting moments in the urban landscape, where past and present collide in unexpected ways.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="photo-placeholder">Archive 003</div>
+                <div class="portfolio-description">
+                    <h3>Identity Papers</h3>
+                    <p>An ongoing series examining identity through bureaucratic documents, official portraits, and the stories they tell or conceal.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="photo-placeholder">Archive 004</div>
+                <div class="portfolio-description">
+                    <h3>Natural Forms</h3>
+                    <p>Organic textures and patterns that speak to timeless narratives beyond human intervention and documentation.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="photo-placeholder">Archive 005</div>
+                <div class="portfolio-description">
+                    <h3>Reflections</h3>
+                    <p>Self-portraits and mirror images exploring themes of perception, memory, and the construction of self through time.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="photo-placeholder">Archive 006</div>
+                <div class="portfolio-description">
+                    <h3>Night Studies</h3>
+                    <p>Nocturnal explorations of light and shadow, capturing the city's transformation after dark and its hidden narratives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section radio-section" id="radio">
+        <h2>Radio</h2>
+        <div class="playlist-container">
+            <div class="playlist">
+                <h3>Archive Sessions Vol. 1</h3>
+                <p class="playlist-description">Sounds for contemplating historical documents</p>
+                <div class="track">
+                    <div>
+                        <div class="track-info">Max Richter - On The Nature Of Daylight</div>
+                        <div class="track-artist">Neo-Classical</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+                <div class="track">
+                    <div>
+                        <div class="track-info">William Basinski - The Disintegration Loops</div>
+                        <div class="track-artist">Ambient / Drone</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+                <div class="track">
+                    <div>
+                        <div class="track-info">Stars Of The Lid - Requiem For Dying Mothers</div>
+                        <div class="track-artist">Drone / Ambient</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+                <div class="track">
+                    <div>
+                        <div class="track-info">Tim Hecker - Ravedeath, 1972</div>
+                        <div class="track-artist">Experimental / Ambient</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+            </div>
+
+            <div class="playlist">
+                <h3>Night Photography Sessions</h3>
+                <p class="playlist-description">Nocturnal soundscapes for urban exploration</p>
+                <div class="track">
+                    <div>
+                        <div class="track-info">Bohren & Der Club Of Gore - Black Earth</div>
+                        <div class="track-artist">Dark Jazz</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+                <div class="track">
+                    <div>
+                        <div class="track-info">Ben Frost - By The Throat</div>
+                        <div class="track-artist">Experimental Electronic</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+                <div class="track">
+                    <div>
+                        <div class="track-info">Loscil - Monument Builders</div>
+                        <div class="track-artist">Ambient Techno</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+                <div class="track">
+                    <div>
+                        <div class="track-info">Grouper - Dragging A Dead Deer</div>
+                        <div class="track-artist">Drone Folk</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+            </div>
+
+            <div class="playlist">
+                <h3>Document Study Sessions</h3>
+                <p class="playlist-description">Minimal compositions for archival work</p>
+                <div class="track">
+                    <div>
+                        <div class="track-info">Nils Frahm - Says</div>
+                        <div class="track-artist">Modern Classical</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+                <div class="track">
+                    <div>
+                        <div class="track-info">Ólafur Arnalds - Near Light</div>
+                        <div class="track-artist">Neo-Classical</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+                <div class="track">
+                    <div>
+                        <div class="track-info">A Winged Victory For The Sullen - Requiem</div>
+                        <div class="track-artist">Ambient Classical</div>
+                    </div>
+                    <button class="play-button">Play</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2025 Filomena Nightingale - Past & Present</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Navigation click handlers
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const sectionId = link.getAttribute('href').substring(1);
+                scrollToSection(sectionId);
+            });
+        });
+
+        // Play button functionality
+        let currentlyPlaying = null;
+
+        document.querySelectorAll('.play-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+                
+                if (currentlyPlaying && currentlyPlaying !== button) {
+                    currentlyPlaying.textContent = 'Play';
+                    currentlyPlaying.classList.remove('playing');
+                }
+                
+                if (button.textContent === 'Play') {
+                    button.textContent = 'Pause';
+                    button.classList.add('playing');
+                    currentlyPlaying = button;
+                } else {
+                    button.textContent = 'Play';
+                    button.classList.remove('playing');
+                    currentlyPlaying = null;
+                }
+            });
+        });
+
+        // Portfolio item click handler
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const title = item.querySelector('h3').textContent;
+                console.log(`Opening portfolio: ${title}`);
+                // Here you would implement a lightbox or detailed view
+            });
+        });
+    </script>
+</body>
+</html>
